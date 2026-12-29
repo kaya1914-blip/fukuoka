@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151A20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1B1A4B" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12122B" media="(prefers-color-scheme: dark)">
 <title>후쿠오카 여행</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -17,15 +17,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="fk-build" content="__BUILD__">
 <style>
-  :root { --bg:#FAF8F4; --card:#fff; --ink:#25313B; --muted:#6C7780; --line:#E7E2D8; --accent:#8E3B46; }
+  :root { --bg:#F4F3FB; --card:#fff; --ink:#1D1C40; --muted:#62628A; --line:#E2E0F2; --accent:#CF3521; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#151A20; --card:#1D242C; --ink:#E7E4DC; --muted:#96A1AB; --line:#2C353E; --accent:#D98894; }
+    :root { --bg:#12122B; --card:#1C1C3E; --ink:#EDECFA; --muted:#A6A5CC; --line:#2F2F5A; --accent:#CF3521; }
   }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
-    background:var(--bg); color:var(--ink);
+    background:linear-gradient(180deg,#1B1A4B,#4A2C78 62%,#C2486B); color:var(--ink);
     font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo","Segoe UI",sans-serif; }
-  .lock { width:min(340px, 88vw); background:var(--card); border:1px solid var(--line); border-radius:16px;
+  .lock { width:min(340px, 88vw); background:var(--card); border:0; border-radius:24px; box-shadow:0 18px 50px rgba(15,14,51,.4);
     padding:30px 26px; text-align:center; }
   .heart { font-size:40px; }
   h1 { font-size:19px; margin:10px 0 2px; letter-spacing:-0.02em; }
@@ -43,7 +43,7 @@
 </head>
 <body>
 <form class="lock" id="f">
-  <div class="heart">💕</div>
+  <div class="heart">🏮</div>
   <h1>후쿠오카 3박 4일</h1>
   <div class="sub">우리 둘만 보는 앱입니다 · 비밀번호를 입력하세요</div>
   <input type="password" id="pw" inputmode="text" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="비밀번호" aria-label="비밀번호">

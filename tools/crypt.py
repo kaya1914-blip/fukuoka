@@ -60,11 +60,20 @@ def key_for(pw, salt):
     return hashlib.pbkdf2_hmac('sha256', norm(pw).encode(), salt, ITER, 32)
 
 
+def old_salt(index_html, pw):
+    """Same password as the last build: keep its salt, so phones that remember the key stay unlocked. The IV is always new."""
+    try:
+        unpack(index_html, pw)
+        return base64.b64decode(re.search(r'var SALT = "([^"]+)"', index_html.read_text(encoding='utf-8')).group(1))
+    except Exception:
+        return None
+
+
 def pack(app_html, outdir, pw):
     body = re.sub(r'TRIP\.build="[^"]*"', 'TRIP.build="__BUILD__"', app_html)
     build = 'fukuoka-' + hashlib.sha256(body.encode()).hexdigest()[:10]
     body = body.replace('TRIP.build="__BUILD__"', 'TRIP.build="%s"' % build)
-    salt, iv = os.urandom(16), os.urandom(12)
+    salt, iv = old_salt(Path(outdir) / 'index.html', pw) or os.urandom(16), os.urandom(12)
     ct = AESGCM(key_for(pw, salt)).encrypt(iv, body.encode(), None)
     b64 = lambda b: base64.b64encode(b).decode()
     page = (Path(__file__).parent / 'lock.html').read_text(encoding='utf-8')

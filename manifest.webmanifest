@@ -1,13 +1,13 @@
 {
   "name": "후쿠오카 여행",
   "short_name": "후쿠오카",
-  "description": "일정·지도·일본어 회화 (비밀번호 보호)",
+  "description": "일정·메뉴판·지도·일본어 회화 (비밀번호 보호)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FAF8F4",
-  "theme_color": "#8E3B46",
+  "background_color": "#F4F3FB",
+  "theme_color": "#1B1A4B",
   "lang": "ko",
   "icons": [
     {
